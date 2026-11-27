@@ -30,6 +30,7 @@ export default function Hub() {
             <h1 className="font-display text-4xl font-semibold leading-none tracking-tighter sm:text-6xl">
               {copy.hero}
             </h1>
+            <p className="rv-copy max-w-md text-fg">{copy.intro}</p>
             <p className="rv-copy max-w-md text-muted">{copy.sub}</p>
           </div>
           <div className="flex w-full flex-col gap-2 min-[400px]:flex-row sm:w-auto">
@@ -99,6 +100,12 @@ export default function Hub() {
           <Link href="/about" className="text-muted underline-offset-2 hover:text-fg hover:underline">
             {copy.about}
           </Link>
+        </p>
+        <p className="rv-copy text-center text-xs text-muted">
+          RV Chain · {copy.contactLabel}:{" "}
+          <a href="mailto:RVchain1@gmail.com" className="underline-offset-2 hover:text-fg hover:underline">
+            RVchain1@gmail.com
+          </a>
         </p>
       </section>
     </AppShell>

@@ -17,6 +17,8 @@ const EN = {
   marketCard: "Market",
   marketCardSub: "Search those same categories. Racing is Dirt, Asphalt, or Offroad.",
   footer: "Powersports parts. Private-party board. No whole-vehicle sales.",
+  intro: "RV Chain is a powersports marketplace for ATVs, dirt bikes, off-road trucks, racecars and snowmobiles.",
+  contactLabel: "Contact",
   cat: {
     atv: "ATV",
     truck: "Truck",
@@ -143,7 +145,7 @@ const EN = {
     li1: "Powersports only — no camping, no campers, no campgrounds.",
     li2: "We are not a vehicle dealer.",
     li3: "We are not a middleman holding your money.",
-    questions: "Questions: admin@rv-chain.com",
+    questions: "Questions: RVchain1@gmail.com",
   },
   adsPage: {
     title: "My ads",
@@ -192,6 +194,8 @@ const ES: Widen<typeof EN> = {
   marketCard: "Mercado",
   marketCardSub: "Busca en esas mismas categorías. Las carreras son Dirt, Asphalt u Offroad.",
   footer: "Piezas de powersports. Tablero de particulares. Sin venta de vehículos completos.",
+  intro: "RV Chain es un mercado de powersports para ATV, dirt bikes, camionetas todoterreno, autos de carrera y motos de nieve.",
+  contactLabel: "Contacto",
   cat: {
     atv: "ATV",
     truck: "Camioneta",
@@ -318,7 +322,7 @@ const ES: Widen<typeof EN> = {
     li1: "Solo powersports — sin camping, sin campers, sin campamentos.",
     li2: "No somos un concesionario de vehículos.",
     li3: "No somos un intermediario que retiene tu dinero.",
-    questions: "Preguntas: admin@rv-chain.com",
+    questions: "Preguntas: RVchain1@gmail.com",
   },
   adsPage: {
     title: "Mis anuncios",

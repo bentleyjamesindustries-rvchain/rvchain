@@ -16,10 +16,10 @@ export default function SiteFooter() {
             <p className="text-slate-300 mt-2 text-sm leading-relaxed max-w-xs">{t('footer.blurb')}</p>
             <p className="mt-3 text-sm">
               <a
-                href="mailto:admin@rv-chain.com"
+                href="mailto:RVchain1@gmail.com"
                 className="text-amber-300 font-semibold hover:text-amber-200 underline"
               >
-                admin@rv-chain.com
+                RVchain1@gmail.com
               </a>
             </p>
           </div>
