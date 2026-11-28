@@ -103,8 +103,8 @@ export default function Hub() {
         </p>
         <p className="rv-copy text-center text-xs text-muted">
           RV Chain · {copy.contactLabel}:{" "}
-          <a href="mailto:RVchain1@gmail.com" className="underline-offset-2 hover:text-fg hover:underline">
-            RVchain1@gmail.com
+          <a href="mailto:rvchain1@gmail.com" className="underline-offset-2 hover:text-fg hover:underline">
+            rvchain1@gmail.com
           </a>
         </p>
       </section>

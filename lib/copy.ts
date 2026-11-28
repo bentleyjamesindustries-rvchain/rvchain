@@ -145,7 +145,7 @@ const EN = {
     li1: "Powersports only — no camping, no campers, no campgrounds.",
     li2: "We are not a vehicle dealer.",
     li3: "We are not a middleman holding your money.",
-    questions: "Questions: RVchain1@gmail.com",
+    questions: "Questions: rvchain1@gmail.com",
   },
   adsPage: {
     title: "My ads",
@@ -322,7 +322,7 @@ const ES: Widen<typeof EN> = {
     li1: "Solo powersports — sin camping, sin campers, sin campamentos.",
     li2: "No somos un concesionario de vehículos.",
     li3: "No somos un intermediario que retiene tu dinero.",
-    questions: "Preguntas: RVchain1@gmail.com",
+    questions: "Preguntas: rvchain1@gmail.com",
   },
   adsPage: {
     title: "Mis anuncios",

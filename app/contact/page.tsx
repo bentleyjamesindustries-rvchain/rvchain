@@ -7,7 +7,7 @@ import { toast } from 'sonner';
 import { MessageSquare } from 'lucide-react';
 import { useI18n } from '@/lib/i18n/context';
 
-const TO_EMAIL = 'RVchain1@gmail.com';
+const TO_EMAIL = 'rvchain1@gmail.com';
 
 export default function ContactPage() {
   const { t } = useI18n();
@@ -77,7 +77,7 @@ export default function ContactPage() {
       if (!ok) {
         toast.error(
           apiData.error ||
-            'Could not send. If this is the first message ever, check RVchain1@gmail.com for a confirmation link from FormSubmit, then try again.'
+            'Could not send. If this is the first message ever, check rvchain1@gmail.com for a confirmation link from FormSubmit, then try again.'
         );
         return;
       }

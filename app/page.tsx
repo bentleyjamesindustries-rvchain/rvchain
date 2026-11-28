@@ -4,7 +4,7 @@ import Hub from "@/components/pages/HubPage";
 const SITE_URL = "https://rv-chain.com";
 const TITLE = "RV Chain | Powersports marketplace for ATVs, dirt bikes and snowmobiles";
 const DESCRIPTION =
-  "RV Chain is a powersports marketplace for ATVs, dirt bikes, off-road trucks, racecars and snowmobiles. Contact: RVchain1@gmail.com.";
+  "RV Chain is a powersports marketplace for ATVs, dirt bikes, off-road trucks, racecars and snowmobiles. Contact: rvchain1@gmail.com.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -32,7 +32,7 @@ const orgJsonLd = {
   "@type": "Organization",
   name: "RV Chain",
   url: SITE_URL,
-  email: "RVchain1@gmail.com",
+  email: "rvchain1@gmail.com",
   description:
     "A powersports marketplace for ATVs, dirt bikes, off-road trucks, racecars and snowmobiles.",
 };

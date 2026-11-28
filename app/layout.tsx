@@ -13,6 +13,8 @@ const outfit = Outfit({
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://rv-chain.com";
+const siteVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || undefined;
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -49,6 +51,9 @@ export const metadata: Metadata = {
     icon: "/favicon.svg",
     apple: "/rvchain-shield.jpg",
   },
+  ...(siteVerification
+    ? { verification: { google: siteVerification } }
+    : {}),
 };
 
 export default function RootLayout({

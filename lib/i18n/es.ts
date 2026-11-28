@@ -128,7 +128,7 @@ const es: Dictionary = {
     freeBadge: 'Gratis · {{remaining}}/{{limit}} restantes hoy',
     browseMarket: 'Ver equipo en el Mercado →',
     limitToast:
-      'Límite diario gratis alcanzado ({{n}}). AI Pro desbloquea ilimitado — escribe a RVchain1@gmail.com',
+      'Límite diario gratis alcanzado ({{n}}). AI Pro desbloquea ilimitado — escribe a rvchain1@gmail.com',
     imageFail: 'No se pudo procesar esa imagen',
     imageAsk: '¿Qué puedes decirme sobre esta imagen?',
     dailyLimit: 'Límite diario alcanzado',
@@ -368,9 +368,9 @@ const es: Dictionary = {
       'Usamos proveedores de infraestructura (hosting, base de datos, analítica, correo). No vendemos tu información personal. Los anuncios que publicas son visibles para otros usuarios según el diseño del producto.',
     s5: 'Tus opciones',
     s5b:
-      'Puedes actualizar tu perfil, eliminar anuncios o pedir ayuda de cuenta en RVchain1@gmail.com.',
+      'Puedes actualizar tu perfil, eliminar anuncios o pedir ayuda de cuenta en rvchain1@gmail.com.',
     s6: 'Contacto',
-    s6b: 'Preguntas de privacidad: RVchain1@gmail.com',
+    s6b: 'Preguntas de privacidad: rvchain1@gmail.com',
   },
   terms: {
     title: 'Términos de uso',
@@ -392,7 +392,7 @@ const es: Dictionary = {
     s5: 'Cuentas',
     s5b: 'Mantén tus credenciales seguras. Eres responsable de la actividad bajo tu cuenta.',
     s6: 'Contacto',
-    s6b: 'Preguntas: RVchain1@gmail.com',
+    s6b: 'Preguntas: rvchain1@gmail.com',
   },
   guides: {
     essentialTitle: 'Lista esencial de equipo',

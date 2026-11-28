@@ -126,7 +126,7 @@ const en = {
     freeBadge: 'Free · {{remaining}}/{{limit}} left today',
     browseMarket: 'Browse Market gear →',
     limitToast:
-      'Free daily limit reached ({{n}}). AI Pro unlocks unlimited — ask RVchain1@gmail.com',
+      'Free daily limit reached ({{n}}). AI Pro unlocks unlimited — ask rvchain1@gmail.com',
     imageFail: 'Could not process that image',
     imageAsk: 'What can you tell me about this image?',
     dailyLimit: 'Daily limit reached',
@@ -366,9 +366,9 @@ const en = {
       'We use infrastructure providers (hosting, database, analytics, email). We do not sell your personal information. Listings you publish are visible to other users as designed.',
     s5: 'Your choices',
     s5b:
-      'You may update profile details, remove listings, or request account help at RVchain1@gmail.com.',
+      'You may update profile details, remove listings, or request account help at rvchain1@gmail.com.',
     s6: 'Contact',
-    s6b: 'Privacy questions: RVchain1@gmail.com',
+    s6b: 'Privacy questions: rvchain1@gmail.com',
   },
   terms: {
     title: 'Terms of Use',
@@ -390,7 +390,7 @@ const en = {
     s5: 'Accounts',
     s5b: 'Keep credentials secure. You are responsible for activity under your account.',
     s6: 'Contact',
-    s6b: 'Questions: RVchain1@gmail.com',
+    s6b: 'Questions: rvchain1@gmail.com',
   },
   guides: {
     essentialTitle: 'Essential gear checklist',

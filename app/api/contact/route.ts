@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 
-const TO_EMAIL = process.env.CONTACT_TO_EMAIL ?? 'RVchain1@gmail.com';
+const TO_EMAIL = process.env.CONTACT_TO_EMAIL ?? 'rvchain1@gmail.com';
 
 function getSupabase() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
