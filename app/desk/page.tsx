@@ -7,7 +7,7 @@ import { supabase } from "@/lib/supabaseClient";
 import { canPublishListing, createListing, uploadListingImages, type MarketCondition } from "@/lib/marketListings";
 import { loadAgentQueue, saveAgentQueue, type AgentDraft } from "@/lib/agent-queue";
 import { discardHeldDraft, loadHeldDrafts, publishHeldDraft, saveHeldDraft } from "@/lib/agent-hold";
-import { reviewUpload } from "@/lib/identify-client";
+import { aiHeaders, reviewUpload } from "@/lib/identify-client";
 
 type Ad = {
   title: string;
@@ -93,7 +93,7 @@ export default function DeskPage() {
     try {
       const res = await fetch("/api/agent/list", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: await aiHeaders(),
         body: JSON.stringify({ notes, imageDataUrl }),
       });
       const body = (await res.json()) as { error?: string; ad?: Ad };

@@ -1,20 +1,39 @@
 import type { GeneratedAd, Identification } from "@/lib/types";
+import { supabase } from "@/lib/supabaseClient";
+
+/** Headers for the AI routes: JSON plus the signed-in user's session token. */
+export async function aiHeaders(): Promise<Record<string, string>> {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  try {
+    const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token;
+    if (token) headers.Authorization = `Bearer ${token}`;
+  } catch {
+    // No session available: the server will answer 401 with a friendly message.
+  }
+  return headers;
+}
+
+// Ticket from the latest identification; listing drafts ride on it.
+let currentTicket: string | null = null;
 
 export async function identifyPart(
   imageDataUrl: string,
 ): Promise<{ ok: true; identification: Identification } | { ok: false; error: string }> {
   const res = await fetch("/api/identify", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: await aiHeaders(),
     body: JSON.stringify({ imageDataUrl }),
   });
   const data = (await res.json().catch(() => ({}))) as {
     identification?: Identification;
+    ticket?: string;
     error?: string;
   };
   if (!res.ok || !data.identification) {
     return { ok: false, error: data.error || "Identify failed" };
   }
+  currentTicket = data.ticket ?? null;
   return { ok: true, identification: data.identification };
 }
 
@@ -32,8 +51,8 @@ export async function generateAd(payload: {
 }): Promise<{ ok: true; ad: GeneratedAd } | { ok: false; error: string }> {
   const res = await fetch("/api/generate-ad", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
+    headers: await aiHeaders(),
+    body: JSON.stringify({ ...payload, ticket: currentTicket }),
   });
   const data = (await res.json().catch(() => ({}))) as { ad?: GeneratedAd; error?: string };
   if (!res.ok || !data.ad) {
@@ -48,7 +67,7 @@ export async function reviewUpload(payload: {
 }): Promise<{ ok: true } | { ok: false; error: string }> {
   const res = await fetch("/api/agent/review", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: await aiHeaders(),
     body: JSON.stringify(payload),
   });
   const data = (await res.json().catch(() => ({}))) as { allowed?: boolean; reason?: string; error?: string };

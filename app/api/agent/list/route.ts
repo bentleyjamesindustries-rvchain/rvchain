@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { runGenerateAd, runIdentifyPart } from "@/lib/identify-engine";
 import type { Identification } from "@/lib/types";
+import { beginIdentification, refundIdentification } from "@/lib/identify-gate";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -25,6 +26,9 @@ function draftFromWords(notes: string): Identification {
 }
 
 export async function POST(request: Request) {
+  // Same rule as /api/identify: signed in, and one unit of the daily limit.
+  const gate = await beginIdentification(request);
+  if ("response" in gate) return gate.response;
   try {
     const body = (await request.json()) as { imageDataUrl?: string; notes?: string };
     const notes = String(body.notes ?? "").trim();
@@ -33,11 +37,15 @@ export async function POST(request: Request) {
     let identification: Identification;
     if (image.startsWith("data:image/")) {
       const seen = await runIdentifyPart({ imageDataUrl: image });
-      if (!seen.ok) return NextResponse.json({ error: seen.error }, { status: 400 });
+      if (!seen.ok) {
+        await refundIdentification(gate.user, gate.ticket);
+        return NextResponse.json({ error: seen.error }, { status: 400 });
+      }
       identification = seen.identification;
     } else if (notes) {
       identification = draftFromWords(notes);
     } else {
+      await refundIdentification(gate.user, gate.ticket);
       return NextResponse.json({ error: "Add a photo or a sentence." }, { status: 400 });
     }
 
@@ -45,10 +53,14 @@ export async function POST(request: Request) {
       identification,
       notes: notes || identification.summary,
     });
-    if (!written.ok) return NextResponse.json({ error: written.error }, { status: 400 });
+    if (!written.ok) {
+      await refundIdentification(gate.user, gate.ticket);
+      return NextResponse.json({ error: written.error }, { status: 400 });
+    }
 
     return NextResponse.json({ identification, ad: written.ad });
   } catch (err) {
+    await refundIdentification(gate.user, gate.ticket);
     const message = err instanceof Error ? err.message : "The Lister failed";
     return NextResponse.json({ error: message }, { status: 400 });
   }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -65,6 +65,26 @@ export default function IdentifyPage() {
   const [adBody, setAdBody] = useState("");
   const [adLocation, setAdLocation] = useState("");
   const [listingBusy, setListingBusy] = useState(false);
+  const [authState, setAuthState] = useState<"loading" | "out" | "in">("loading");
+
+  useEffect(() => {
+    let alive = true;
+    void supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (alive) setAuthState(data.session?.user ? "in" : "out");
+      })
+      .catch(() => {
+        if (alive) setAuthState("out");
+      });
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      setAuthState(session?.user ? "in" : "out");
+    });
+    return () => {
+      alive = false;
+      data.subscription.unsubscribe();
+    };
+  }, []);
 
   const matches = useMemo(() => {
     if (!idn) return [];
@@ -89,6 +109,10 @@ export default function IdentifyPage() {
   }
 
   async function runIdentify(dataUrl: string) {
+    if (authState !== "in") {
+      toast.error(copy.identify.signInTitle);
+      return;
+    }
     setPhoto(dataUrl);
     setIdn(null);
     setAd(null);
@@ -293,13 +317,19 @@ export default function IdentifyPage() {
     <AppShell>
       <div className="mx-auto max-w-lg space-y-6">
         {!photo ? (
-          <Capture
-            busy={reading}
-            cameraRef={cameraRef}
-            galleryRef={galleryRef}
-            onFile={onFile}
-            onSample={onSample}
-          />
+          authState === "in" ? (
+            <Capture
+              busy={reading}
+              cameraRef={cameraRef}
+              galleryRef={galleryRef}
+              onFile={onFile}
+              onSample={onSample}
+            />
+          ) : authState === "out" ? (
+            <SignInPrompt />
+          ) : (
+            <div className="h-48 animate-pulse rounded-3xl rv-glass" />
+          )
         ) : (
           <Workspace
             photo={photo}
@@ -342,6 +372,30 @@ export default function IdentifyPage() {
         )}
       </div>
     </AppShell>
+  );
+}
+
+function SignInPrompt() {
+  const locale = useRvStore((s) => s.locale);
+  const id = t(locale).identify;
+  return (
+    <div className="stagger-in space-y-4">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">{id.kicker}</p>
+        <h1 className="mt-2 font-display text-4xl font-semibold leading-none tracking-tight">
+          {id.signInTitle}
+        </h1>
+      </div>
+      <div className="rv-glass space-y-4 rounded-3xl p-5">
+        <p className="rv-copy text-muted">{id.signInBody}</p>
+        <Link
+          href="/profile"
+          className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-fg"
+        >
+          {id.signInCta}
+        </Link>
+      </div>
+    </div>
   );
 }
 

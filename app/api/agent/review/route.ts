@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { beginReview } from "@/lib/identify-gate";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -11,6 +12,8 @@ function readJson(text: string): { allowed?: boolean; reason?: string } {
 }
 
 export async function POST(request: Request) {
+  const gate = await beginReview(request);
+  if ("response" in gate) return gate.response;
   try {
     const body = (await request.json()) as { imageDataUrl?: string; text?: string };
     const text = String(body.text ?? "").trim();
