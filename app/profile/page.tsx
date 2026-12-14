@@ -76,8 +76,7 @@ export default function ProfilePage() {
         ) : offline && !account ? (
           <div className="rv-glass space-y-3 rounded-3xl p-5">
             <p className="text-muted">
-              Google and X on this site go through Supabase, and that project is offline. Sign-in
-              cannot finish until that project is back.
+              Sign-in is taking too long to answer. Please refresh the page and try again.
             </p>
             <Link href="/" className="text-sm font-semibold text-primary">
               Back home
@@ -87,7 +86,7 @@ export default function ProfilePage() {
           <p className="rv-glass rounded-3xl p-5 text-muted">
             {problem
               ? problem
-              : "Use Google or X at the top. Your name and email land on this profile."}
+              : "Sign in with your email and password at the top of the page. Your name and email land on this profile."}
           </p>
         ) : (
           <div className="rv-glass rounded-3xl p-5">

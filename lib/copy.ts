@@ -52,7 +52,7 @@ const EN = {
       "Photo first. You get a general summary. Then voice-describe it, pick a main category, and fix anything by hand.",
     signInTitle: "Sign in to identify a part",
     signInBody:
-      "Identify uses AI, so it is for signed-in members. Use Continue with Google or X at the top of the page. Each member gets 10 identifications a day.",
+      "Identify uses AI, so it is for signed-in members. Sign in or create an account with your email at the top of the page. Each member gets 10 identifications a day.",
     signInCta: "Go to sign-in",
     step1: "1. Fill the frame with the part — casts, teeth, mounts.",
     step2: "2. Read the summary. Talk if the photo guess is off.",
@@ -233,7 +233,7 @@ const ES: Widen<typeof EN> = {
       "Primero la foto. Recibes un resumen general. Luego descríbela por voz, elige una categoría principal y corrige lo que haga falta a mano.",
     signInTitle: "Entra para identificar una pieza",
     signInBody:
-      "Identificar usa IA, así que es para miembros con sesión. Usa Continuar con Google o X en la parte de arriba. Cada miembro tiene 10 identificaciones al día.",
+      "Identificar usa IA, así que es para miembros con sesión. Entra o crea una cuenta con tu correo en la parte de arriba. Cada miembro tiene 10 identificaciones al día.",
     signInCta: "Ir a entrar",
     step1: "1. Llena el encuadre con la pieza — fundiciones, dientes, soportes.",
     step2: "2. Lee el resumen. Habla si la foto se equivocó.",

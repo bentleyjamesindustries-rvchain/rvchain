@@ -12,13 +12,16 @@ export function isSupabaseConfigured(): boolean {
 export function explainAuthError(message: string): string {
   const lower = message.toLowerCase();
   if (lower.includes('invalid api key') || lower.includes('invalid jwt') || lower.includes('malformed claim')) {
-    return 'Supabase API key is invalid. In Vercel (and .env.local) set NEXT_PUBLIC_SUPABASE_ANON_KEY to the anon public key from Supabase → Project Settings → API, then redeploy.';
+    return "Sign-in isn't set up correctly right now. Please try again later.";
+  }
+  if (lower.includes('provider is not enabled') || lower.includes('unsupported provider')) {
+    return "That sign-in option isn't turned on yet. Please use email and password.";
   }
   if (lower.includes('invalid login credentials')) {
     return 'Incorrect email or password. If you just signed up, confirm your email first.';
   }
   if (lower.includes('email not confirmed')) {
-    return 'Confirm your email before signing in. Use “Resend confirmation” below.';
+    return 'Confirm your email before signing in. Tap “Resend confirmation” if you need a new link.';
   }
   if (lower.includes('user already registered')) {
     return 'An account with this email already exists. Sign in instead.';
@@ -30,7 +33,7 @@ export function explainAuthError(message: string): string {
     return 'Enter a valid email address.';
   }
   if (lower.includes('signup is disabled') || lower.includes('signups not allowed')) {
-    return 'New sign-ups are disabled in Supabase. Enable Email provider in Authentication settings.';
+    return 'New accounts are paused right now. Please try again later.';
   }
   if (
     lower.includes('failed to fetch') ||
@@ -39,7 +42,7 @@ export function explainAuthError(message: string): string {
     lower.includes('getaddrinfo') ||
     lower.includes('load failed')
   ) {
-    return 'Cannot reach Supabase. Check NEXT_PUBLIC_SUPABASE_URL (Project Settings → API) and that the project is not paused or deleted. Then redeploy.';
+    return "We couldn't reach sign-in. Please try again in a moment.";
   }
   return message;
 }
