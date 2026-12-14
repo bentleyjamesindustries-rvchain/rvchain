@@ -93,17 +93,12 @@ const es: Dictionary = {
   },
   footer: {
     blurb:
-      'Trailhead AI + equipo y refacciones para vehículos recreativos — ruta y sendero. No es un directorio de campamentos. No es un concesionario.',
+      'Un mercado de powersports para ATV, motos de dirt, camionetas todoterreno, autos de carrera y motos de nieve. No es un concesionario.',
     company: 'Empresa',
     about: 'Acerca de',
     contact: 'Contacto',
     privacy: 'Privacidad',
     terms: 'Términos de uso',
-    guides: 'Guías',
-    guideEssential: 'Lista esencial de equipo',
-    guideParts: 'Comprar y vender refacciones con seguridad',
-    guideSell: 'Dónde vender equipo usado',
-    guideKids: 'Equipo para niños en la ruta',
     copyright:
       '© {{year}} RV Chain LLC · Las transacciones son fuera de la plataforma entre compradores y vendedores',
   },
@@ -340,7 +335,7 @@ const es: Dictionary = {
   contact: {
     title: 'Contacto',
     intro:
-      '¿Preguntas sobre RV Chain, Trailhead AI, el Mercado o tu cuenta? Escríbenos aquí.',
+      '¿Preguntas sobre RV Chain, el Mercado o tu cuenta? Escríbenos aquí.',
     emailLabel: 'Correo',
     formName: 'Nombre',
     formEmail: 'Tu correo',
@@ -393,21 +388,6 @@ const es: Dictionary = {
     s5b: 'Mantén tus credenciales seguras. Eres responsable de la actividad bajo tu cuenta.',
     s6: 'Contacto',
     s6b: 'Preguntas: rvchain1@gmail.com',
-  },
-  guides: {
-    essentialTitle: 'Lista esencial de equipo',
-    essentialIntro:
-      'Una lista práctica de partida para viajes en vehículos recreativos — ruta y sendero. Ajusta según el tipo de vehículo, la temporada y la duración del viaje.',
-    partsTitle: 'Comprar y vender refacciones con seguridad',
-    partsIntro:
-      'Consejos para equipo y refacciones entre particulares en el Mercado de RV Chain y tableros similares — mide dos veces, reúnete con seguridad, verifica compatibilidad.',
-    sellTitle: 'Dónde vender equipo usado',
-    sellIntro:
-      'Opciones para vender equipo usado de RV y powersports en 2026, incluido el Mercado de RV Chain para anuncios entre particulares.',
-    kidsTitle: 'Equipo para niños en la ruta',
-    kidsIntro:
-      'Ideas de equipo familiar para pequeños exploradores en viajes de ruta y días de sendero — primero la seguridad, después la diversión.',
-    backHome: '← Volver a la app',
   },
   common: {
     loading: 'Cargando…',

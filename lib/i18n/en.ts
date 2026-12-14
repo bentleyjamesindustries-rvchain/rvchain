@@ -91,17 +91,12 @@ const en = {
   },
   footer: {
     blurb:
-      'Trailhead AI + gear & parts for recreational vehicles — road and trail. Not a campground directory. Not a vehicle dealer.',
+      'A powersports marketplace for ATVs, dirt bikes, off-road trucks, racecars and snowmobiles. Not a vehicle dealer.',
     company: 'Company',
     about: 'About',
     contact: 'Contact',
     privacy: 'Privacy Policy',
     terms: 'Terms of Use',
-    guides: 'Guides',
-    guideEssential: 'Essential gear checklist',
-    guideParts: 'Buy & sell used parts safely',
-    guideSell: 'Where to sell used gear',
-    guideKids: 'Kids on the road gear',
     copyright:
       '© {{year}} RV Chain LLC · Transactions are off-platform between buyers and sellers',
   },
@@ -338,7 +333,7 @@ const en = {
   contact: {
     title: 'Contact',
     intro:
-      'Questions about RV Chain, Trailhead AI, the Market, or your account? Reach us here.',
+      'Questions about RV Chain, the Market, or your account? Reach us here.',
     emailLabel: 'Email',
     formName: 'Name',
     formEmail: 'Your email',
@@ -391,21 +386,6 @@ const en = {
     s5b: 'Keep credentials secure. You are responsible for activity under your account.',
     s6: 'Contact',
     s6b: 'Questions: rvchain1@gmail.com',
-  },
-  guides: {
-    essentialTitle: 'Essential gear checklist',
-    essentialIntro:
-      'A practical starting checklist for recreational vehicle trips — road and trail. Adjust for vehicle type, season, and trip length.',
-    partsTitle: 'Buy & sell used parts safely',
-    partsIntro:
-      'Tips for private-party gear and parts on RV Chain Market and similar boards — measure twice, meet safely, verify fitment.',
-    sellTitle: 'Where to sell used gear',
-    sellIntro:
-      'Options for selling used RV and powersports gear in 2026, including RV Chain Market for private-party listings.',
-    kidsTitle: 'Kids on the road gear',
-    kidsIntro:
-      'Family-friendly gear ideas for little explorers on road trips and trail days — safety first, fun second.',
-    backHome: '← Back to app',
   },
   common: {
     loading: 'Loading…',
